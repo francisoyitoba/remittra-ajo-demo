@@ -32,7 +32,7 @@ export default function Dashboard() {
         <p className="text-gray-700 mt-2">Signed in as <span className="font-medium">{email ?? "..."}</span></p>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <a className="rounded-lg border px-4 py-2" href="/wallet">Wallet</a>
+          <a className="rounded-lg border px-4 py-2 text-black" href="/wallet">Wallet</a>
           <a className="rounded-lg border px-4 py-2" href="/ajo">Ajo</a>
           <a className="rounded-lg border px-4 py-2" href="/profile">Profile</a>
           {isAdmin && (
