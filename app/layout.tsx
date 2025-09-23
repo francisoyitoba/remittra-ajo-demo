@@ -5,6 +5,9 @@ import Header from "@/components/Header";
 export const metadata: Metadata = {
   title: "Ajo Demo",
   description: "Wallet + Ajo demo (Next.js + Supabase)",
+  other: {
+    "google": "notranslate",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
