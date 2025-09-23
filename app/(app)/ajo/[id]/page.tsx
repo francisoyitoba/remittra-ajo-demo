@@ -392,7 +392,7 @@ function fmtCountdown(to: Date) {
         
         {hasStarted && nextDue && (
         <p className="text-sm text-gray-600 mt-2">
-          Next contribution window target: {nextDue.toUTCString()} • {fmtCountdown(nextDue)
+          Next contribution window target: {nextDue.toUTCString()} • {fmtCountdown(nextDue)}
         </p>
         )}
 
