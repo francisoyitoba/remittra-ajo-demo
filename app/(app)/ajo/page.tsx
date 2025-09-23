@@ -145,12 +145,12 @@ export default function AjoPage() {
         {/* Create */}
         <form onSubmit={createGroup} className="p-6 bg-white rounded-2xl shadow space-y-3">
           <h2 className="text-xl font-semibold text-black">Create Ajo</h2>
-          <input className="w-full rounded-lg border px-3 py-2" placeholder="Group title"
+          <input className="w-full rounded-lg border px-3 py-2 text-gray-600" placeholder="Group title"
                  value={title} onChange={e=>setTitle(e.target.value)} />
           <div className="flex gap-2">
-            <input className="w-1/2 rounded-lg border px-3 py-2" placeholder="Contribution amount (NGN)"
+            <input className="w-1/2 rounded-lg border px-3 py-2 text-gray-600" placeholder="Contribution amount (NGN)"
                    type="number" min="1" value={amount} onChange={e=>setAmount(e.target.value)} />
-            <select className="w-1/2 rounded-lg border px-3 py-2"
+            <select className="w-1/2 rounded-lg border px-3 py-2 text-gray-600"
                     value={frequency} onChange={e=>setFrequency(e.target.value as any)}>
               <option value="weekly">Weekly</option>
               <option value="daily">Daily</option>
@@ -158,12 +158,12 @@ export default function AjoPage() {
           </div>
           <div>
             <label className="block text-sm text-gray-600 mb-1">Start date</label>
-            <input className="w-full rounded-lg border px-3 py-2" type="date"
+            <input className="w-full rounded-lg border px-3 py-2 text-gray-600" type="date"
                    value={startDate} onChange={e=>setStartDate(e.target.value)} />
           </div>
           <div>
             <label className="block text-sm text-gray-600 mb-1">Invite emails (optional, comma separated)</label>
-            <input className="w-full rounded-lg border px-3 py-2"
+            <input className="w-full rounded-lg border px-3 py-2 text-gray-600"
                    placeholder="one@example.com, two@example.com"
                    value={inviteEmails} onChange={e=>setInviteEmails(e.target.value)} />
           </div>
@@ -177,7 +177,7 @@ export default function AjoPage() {
         {/* Join */}
         <form onSubmit={joinGroup} className="p-6 bg-white rounded-2xl shadow space-y-3">
           <h2 className="text-xl font-semibold text-black">Join Ajo</h2>
-          <input className="w-full rounded-lg border px-3 py-2" placeholder="Group ID (UUID)"
+          <input className="w-full rounded-lg border px-3 py-2 text-gray-600" placeholder="Group ID (UUID)"
                  value={joinId} onChange={e=>setJoinId(e.target.value)} />
           <button disabled={loading || !verified}
                   className="rounded-lg bg-gray-900 text-white px-4 py-2 disabled:opacity-60">
