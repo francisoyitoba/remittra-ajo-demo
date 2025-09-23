@@ -175,7 +175,7 @@ export default function WalletPage() {
               </thead>
               <tbody>
                 {txs.map((t) => (
-                  <tr key={t.id} className="border-t">
+                  <tr key={t.id} className="border-t text-gray-600">
                     <td className="py-2 pr-4 capitalize">{t.type}</td>
                     <td className="py-2 pr-4">{Number(t.amount).toLocaleString()}</td>
                     <td className="py-2 pr-4">{t.description ?? "-"}</td>
