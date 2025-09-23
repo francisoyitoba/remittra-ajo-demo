@@ -1,5 +1,8 @@
 # Remittra – Wallet + Ajo (rotational savings) demo
 
+Live Demo: [https://remittra-ajo-demo.vercel.app/](https://remittra-ajo-demo.vercel.app/)
+Repo: https://github.com/francisoyitoba/remittra-ajo-demo
+
 React + TypeScript + Tailwind + Next.js (App Router) with Supabase (auth + Postgres + RLS).
 
 ## Features
