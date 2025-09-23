@@ -97,7 +97,7 @@ export default function AjoPage() {
         p_member_emails: emails
       });
       if (error) throw error;
-      router.push(`/ajo/${data}`); // go to group detail
+      router.push(`/ajo/${data}`);
     } catch (e: any) {
       setMsg(e.message ?? "Failed to create group");
     } finally {
@@ -131,7 +131,7 @@ export default function AjoPage() {
   return (
     <div className="space-y-6">
       <div className="p-6 bg-white rounded-2xl shadow">
-        <h1 className="text-2xl font-semibold">Ajo</h1>
+        <h1 className="text-2xl font-semibold text-black">Ajo</h1>
         <p className="text-gray-700 mt-2">Signed in as {email}</p>
         <p className="text-sm text-gray-600">KYC status: <span className="font-medium">{kyc}</span></p>
         {!verified && (
@@ -144,7 +144,7 @@ export default function AjoPage() {
       <div className="grid gap-6 md:grid-cols-2">
         {/* Create */}
         <form onSubmit={createGroup} className="p-6 bg-white rounded-2xl shadow space-y-3">
-          <h2 className="text-xl font-semibold">Create Ajo</h2>
+          <h2 className="text-xl font-semibold text-black">Create Ajo</h2>
           <input className="w-full rounded-lg border px-3 py-2" placeholder="Group title"
                  value={title} onChange={e=>setTitle(e.target.value)} />
           <div className="flex gap-2">
@@ -176,7 +176,7 @@ export default function AjoPage() {
 
         {/* Join */}
         <form onSubmit={joinGroup} className="p-6 bg-white rounded-2xl shadow space-y-3">
-          <h2 className="text-xl font-semibold">Join Ajo</h2>
+          <h2 className="text-xl font-semibold text-black">Join Ajo</h2>
           <input className="w-full rounded-lg border px-3 py-2" placeholder="Group ID (UUID)"
                  value={joinId} onChange={e=>setJoinId(e.target.value)} />
           <button disabled={loading || !verified}
@@ -192,7 +192,7 @@ export default function AjoPage() {
 
       {/* My groups */}
       <div className="p-6 bg-white rounded-2xl shadow">
-        <h2 className="text-xl font-semibold mb-3">My Groups</h2>
+        <h2 className="text-xl font-semibold mb-3 text-black">My Groups</h2>
         {sortedGroups.length === 0 ? (
   <p className="text-sm text-gray-600">You’re not in any groups yet.</p>
 ) : (
