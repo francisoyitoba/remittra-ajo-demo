@@ -90,14 +90,14 @@ export default function AdminPage() {
   return (
     <div className="space-y-6">
       <div className="p-6 bg-white rounded-2xl shadow">
-        <h1 className="text-2xl font-semibold">Admin</h1>
+        <h1 className="text-2xl font-semibold text-black">Admin</h1>
         <p className="text-gray-700 mt-2">Signed in as {email}</p>
       </div>
 
       {/* Submitted KYC list */}
       <div className="p-6 bg-white rounded-2xl shadow">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-semibold">Submitted KYC (Pending)</h2>
+          <h2 className="text-xl font-semibold text-black">Submitted KYC (Pending)</h2>
           <button
             onClick={loadPending}
             disabled={loading}
@@ -125,7 +125,7 @@ export default function AdminPage() {
               </thead>
               <tbody>
                 {pending.map(u => (
-                  <tr key={u.id} className="border-t">
+                  <tr key={u.id} className="border-t text-gray-600">
                     <td className="py-2 pr-4">
                       <div className="font-mono text-xs">{u.id}</div>
                       <div className="text-gray-700">{u.full_name ?? "-"}</div>
@@ -143,13 +143,13 @@ export default function AdminPage() {
                         </button>
                         <button
                           onClick={() => setKyc(u.id, "pending")}
-                          className="rounded-lg border px-3 py-1.5"
+                          className="rounded-lg border px-3 py-1.5 text-gray-600"
                         >
                           Keep Pending
                         </button>
                         <button
                           onClick={() => setKyc(u.id, "unverified")}
-                          className="rounded-lg border px-3 py-1.5"
+                          className="rounded-lg border px-3 py-1.5 text-gray-600"
                         >
                           Reject
                         </button>
@@ -165,7 +165,7 @@ export default function AdminPage() {
 
       {/* Manual KYC by User ID */}
       <div className="p-6 bg-white rounded-2xl shadow">
-        <h2 className="text-xl font-semibold">Manual KYC update</h2>
+        <h2 className="text-xl font-semibold text-black">Manual KYC update</h2>
         <p className="text-sm text-gray-600 mt-1">Paste a user’s ID (they can copy it from their Profile page).</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <input
