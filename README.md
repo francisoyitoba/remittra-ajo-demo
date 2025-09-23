@@ -3,6 +3,16 @@
 Live Demo: [https://remittra-ajo-demo.vercel.app/](https://remittra-ajo-demo.vercel.app/)
 Repo: https://github.com/francisoyitoba/remittra-ajo-demo
 
+### Test Accounts
+
+**Admin**
+- Email: mail@example.com
+- Password: 123456789
+
+**Regular User**
+- Email: user1@example.com
+- Password: 123456789
+
 React + TypeScript + Tailwind + Next.js (App Router) with Supabase (auth + Postgres + RLS).
 
 ## Features
