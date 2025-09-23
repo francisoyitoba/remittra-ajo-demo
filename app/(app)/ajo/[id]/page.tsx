@@ -282,7 +282,7 @@ function fmtCountdown(to: Date) {
   return (
     <div className="space-y-6">
       <div className="p-6 bg-white rounded-2xl shadow">
-        <h1 className="text-2xl font-semibold flex items-center gap-2">
+        <h1 className="text-2xl font-semibold flex items-center gap-2 text-black">
             {group.title}
             <span className={`text-xs rounded px-2 py-0.5 ${hasStarted ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"}`}>
                 {hasStarted ? "Started" : "Not started"}
@@ -301,71 +301,71 @@ function fmtCountdown(to: Date) {
         </p>
 
         <div className="mt-4">
-          <h3 className="font-semibold">Members (rotation order)</h3>
-{members.length === 0 ? (
-  <p className="text-sm text-gray-600 mt-2">
-    No members visible. If you’re not in this group, RLS will hide members.
-  </p>
-) : (
-  <ol className="mt-2 list-decimal ml-5 space-y-1">
-    {members.map((m) => {
-  const isOwnerOfGroup = m.user_id === group.owner_id;
-  const isPayoutNow = openCycle?.payout_user_id === m.user_id;
-  const hasPaid = paidUserIds.has(m.user_id);
-
-  return (
-    <li key={m.user_id} className="text-sm flex items-center gap-2">
-      <span>{m.user_email ?? m.user_id.slice(0,8) + "…"}</span>
-
-      {isOwnerOfGroup && (
-        <span className="text-xs rounded bg-gray-200 text-gray-800 px-2 py-0.5">Owner</span>
-      )}
-
-      {isPayoutNow && (
-        <span className="text-xs rounded bg-cyan-600 text-white px-2 py-0.5">
-          Payout: Cycle {openCycle!.cycle_number}
-        </span>
-      )}
-
-      {hasStarted && (
-        <span
-          className={`text-xs rounded px-2 py-0.5 ${
-            hasPaid ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"
-          }`}
-        >
-          {hasPaid ? "Paid" : "Pending"}
-        </span>
-      )}
-
-      {/* Remove (owner/admin only, not started) — disabled for owner */}
-      {(!hasStarted && (iAmOwner || isAdmin)) && (
-        <button
-          disabled={isOwnerOfGroup}
-          title={isOwnerOfGroup ? "Owner cannot be removed — delete group instead" : "Remove member"}
-          onClick={async () => {
-            setMsg(null);
-            const fn = iAmOwner ? "ajo_member_remove" : "admin_member_remove";
-            const { error } = await supabase.rpc(fn, { p_group: groupId, p_user: m.user_id });
-            if (error) setMsg(error.message);
-            else { setMsg("Member removed"); await loadAll(); }
-          }}
-          className={`ml-2 rounded border px-2 py-0.5 text-xs ${
-            isOwnerOfGroup ? "opacity-50 cursor-not-allowed" : ""
-          }`}
-        >
-          Remove
-        </button>
-      )}
-    </li>
-  );
-})}
-  </ol>
-)}
+          <h3 className="font-semibold text-black">Members (rotation order)</h3>
+          {members.length === 0 ? (
+          <p className="text-sm text-gray-600 mt-2">
+            No members visible. If you’re not in this group, RLS will hide members.
+          </p>
+          ) : (
+          <ol className="mt-2 list-decimal ml-5 space-y-1 text-gray-600">
+            {members.map((m) => {
+            const isOwnerOfGroup = m.user_id === group.owner_id;
+            const isPayoutNow = openCycle?.payout_user_id === m.user_id;
+            const hasPaid = paidUserIds.has(m.user_id);
+            
+            return (
+              <li key={m.user_id} className="text-sm flex items-center gap-2">
+                <span>{m.user_email ?? m.user_id.slice(0,8) + "…"}</span>
+                
+                {isOwnerOfGroup && (
+                <span className="text-xs rounded bg-gray-200 text-gray-800 px-2 py-0.5">Owner</span>
+                )}
+                
+                {isPayoutNow && (
+                <span className="text-xs rounded bg-cyan-600 text-white px-2 py-0.5">
+                  Payout: Cycle {openCycle!.cycle_number}
+                </span>
+                )}
+                
+                {hasStarted && (
+                <span
+                  className={`text-xs rounded px-2 py-0.5 ${
+                    hasPaid ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"
+                  }`}
+                  >
+                  {hasPaid ? "Paid" : "Pending"}
+                </span>
+                )}
+                
+                {/* Remove (owner/admin only, not started) — disabled for owner */}
+                {(!hasStarted && (iAmOwner || isAdmin)) && (
+                <button
+                  disabled={isOwnerOfGroup}
+                  title={isOwnerOfGroup ? "Owner cannot be removed — delete group instead" : "Remove member"}
+                  onClick={async () => {
+                    setMsg(null);
+                    const fn = iAmOwner ? "ajo_member_remove" : "admin_member_remove";
+                    const { error } = await supabase.rpc(fn, { p_group: groupId, p_user: m.user_id });
+                    if (error) setMsg(error.message);
+                    else { setMsg("Member removed"); await loadAll(); }
+                    }}
+                  className={`ml-2 rounded border px-2 py-0.5 text-xs ${
+                    isOwnerOfGroup ? "opacity-50 cursor-not-allowed" : ""
+                  }`}
+                  >
+                  Remove
+                </button>
+                )}
+              </li>
+            );
+            })}
+          </ol>
+        )}
         </div>
 
         {!hasStarted && iAmMember && (
   <div className="mt-4">
-    <h4 className="font-semibold text-sm mb-2">Choose your payout position</h4>
+    <h4 className="font-semibold text-sm mb-2 text-black">Choose your payout position</h4>
     <div className="flex flex-wrap gap-2">
       {Array.from({length: members.length}).map((_, i) => {
         const pos = i + 1;
@@ -408,7 +408,7 @@ function fmtCountdown(to: Date) {
 </button>
 
           {iAmOwner && !hasStarted && (
-            <button onClick={startAjo} className="rounded-lg border px-4 py-2">
+            <button onClick={startAjo} className="rounded-lg border px-4 py-2 text-gray-600">
                 Start Ajo (lock membership)
                 </button>
             )}
@@ -422,10 +422,10 @@ function fmtCountdown(to: Date) {
       if (error) setMsg(error.message);
       else {
         setMsg("Group deleted");
-        window.location.href = "/ajo"; // redirect
+        window.location.href = "/ajo";
       }
     }}
-    className="rounded-lg border px-4 py-2"
+    className="rounded-lg border px-4 py-2 text-gray-600"
   >
     Delete group
   </button>
@@ -434,7 +434,7 @@ function fmtCountdown(to: Date) {
           {isAdmin && hasStarted && (
             <button
               onClick={adminAdvance}
-              className="rounded-lg border px-4 py-2"
+              className="rounded-lg border px-4 py-2 text-gray-600"
             >
               Admin: Advance cycle
             </button>
@@ -445,7 +445,7 @@ function fmtCountdown(to: Date) {
       </div>
 
       <div className="p-6 bg-white rounded-2xl shadow">
-        <h2 className="text-xl font-semibold mb-3">Ledger</h2>
+        <h2 className="text-xl font-semibold mb-3 text-black">Ledger</h2>
         {ledger.length === 0 ? (
           <p className="text-sm text-gray-600">No activity yet or not visible.</p>
         ) : (
@@ -462,7 +462,7 @@ function fmtCountdown(to: Date) {
               </thead>
               <tbody>
                 {ledger.map(row => (
-                  <tr key={row.id} className="border-t">
+                  <tr key={row.id} className="border-t text-gray-600">
                     <td className="py-2 pr-4">{row.cycle_number}</td>
                     <td className="py-2 pr-4 capitalize">{row.movement}</td>
                     <td className="py-2 pr-4">{Number(row.amount).toLocaleString()}</td>
