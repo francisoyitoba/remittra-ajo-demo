@@ -105,20 +105,20 @@ export default function WalletPage() {
   return (
     <div className="space-y-6">
       <div className="rounded-2xl bg-white p-6 shadow">
-        <h1 className="text-2xl font-semibold">Wallet</h1>
+        <h1 className="text-2xl font-semibold text-black">Wallet</h1>
         <p className="text-gray-700 mt-2">Signed in as {email}</p>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border p-4">
             <div className="text-sm text-gray-600">Balance (NGN)</div>
-            <div className="text-3xl font-semibold mt-1">{balance?.toLocaleString() ?? "0"}</div>
+            <div className="text-3xl font-semibold mt-1 text-black">{balance?.toLocaleString() ?? "0"}</div>
           </div>
 
           <div className="rounded-xl border p-4">
             <div className="text-sm text-gray-600 mb-2">Fund</div>
             <div className="flex gap-2">
               <input
-                className="w-full rounded-lg border px-3 py-2"
+                className="w-full rounded-lg border px-3 py-2 text-gray-600"
                 value={fundAmt}
                 onChange={(e) => setFundAmt(e.target.value)}
                 type="number"
@@ -138,7 +138,7 @@ export default function WalletPage() {
             <div className="text-sm text-gray-600 mb-2">Withdraw</div>
             <div className="flex gap-2">
               <input
-                className="w-full rounded-lg border px-3 py-2"
+                className="w-full rounded-lg border px-3 py-2 text-gray-600"
                 value={wdAmt}
                 onChange={(e) => setWdAmt(e.target.value)}
                 type="number"
@@ -159,7 +159,7 @@ export default function WalletPage() {
       </div>
 
       <div className="rounded-2xl bg-white p-6 shadow">
-        <h2 className="text-xl font-semibold mb-3">Recent Transactions</h2>
+        <h2 className="text-xl font-semibold mb-3 text-black">Recent Transactions</h2>
         {txs.length === 0 ? (
           <p className="text-sm text-gray-600">No transactions yet.</p>
         ) : (
