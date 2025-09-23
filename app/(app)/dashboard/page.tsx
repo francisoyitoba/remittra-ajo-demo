@@ -28,7 +28,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-4">
       <div className="rounded-2xl bg-white p-6 shadow">
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
+        <h1 className="text-2xl font-semibold text-black">Dashboard</h1>
         <p className="text-gray-700 mt-2">Signed in as <span className="font-medium">{email ?? "..."}</span></p>
 
         <div className="mt-6 flex flex-wrap gap-3">
