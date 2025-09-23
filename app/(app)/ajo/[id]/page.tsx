@@ -122,12 +122,12 @@ export default function GroupDetailPage() {
     // --- Members
 const { data: mems, error: memErr } = await supabase
   .rpc("ajo_members_with_emails", { p_group: groupId });
-if (memErr) {
-  setMsg(`Cannot read members: ${memErr.message}`);
-  setMembers([]);
-} else {
-  setMembers((mems ?? []) as MemberWithEmail[]);
-}
+    if (memErr) {
+      setMsg(`Cannot read members: ${memErr.message}`);
+      setMembers([]);
+    } else {
+      setMembers((mems ?? []) as MemberWithEmail[]);
+    }
 
     // --- Open Cycle (first unpaid)
     const cRes = await supabase
@@ -191,10 +191,10 @@ if (memErr) {
   }, [ledger, openCycle]);
 
   const [now, setNow] = useState<number>(Date.now());
-useEffect(() => {
-  const t = setInterval(() => setNow(Date.now()), 1000);
-  return () => clearInterval(t);
-}, []);
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
 
 const nextDue = useMemo(() => {
   if (!group || !openCycle) return null;
@@ -232,7 +232,6 @@ function fmtCountdown(to: Date) {
   setSubmitting(true);
   setMsg(null);
   try {
-    // ... your current checks/call
     const { error } = await supabase.rpc("ajo_contribute", { p_group: groupId });
     if (error) throw error;
     setMsg("Contribution successful.");
@@ -364,48 +363,48 @@ function fmtCountdown(to: Date) {
         </div>
 
         {!hasStarted && iAmMember && (
-  <div className="mt-4">
-    <h4 className="font-semibold text-sm mb-2 text-black">Choose your payout position</h4>
-    <div className="flex flex-wrap gap-2">
-      {Array.from({length: members.length}).map((_, i) => {
-        const pos = i + 1;
-        const takenBy = members.find(m => m.member_position === pos)?.user_id;
-        const mine = members.find(m => m.user_id === userId)?.member_position === pos;
-        return (
-          <button
-            key={pos}
-            disabled={!!takenBy && !mine}
-            onClick={async () => {
-              setMsg(null);
-              const { error } = await supabase.rpc("ajo_choose_position", { p_group: groupId, p_position: pos });
-              if (error) setMsg(error.message); else { setMsg(`Selected position ${pos}`); await loadAll(); }
-            }}
-            className={`rounded border px-3 py-1.5 text-sm ${mine ? "bg-gray-900 text-white" : ""} ${takenBy && !mine ? "opacity-50" : ""}`}
-          >
-            {pos}{mine ? " (yours)" : (takenBy ? "" : " (free)")}
-          </button>
-        );
-      })}
-    </div>
-    <p className="text-xs text-gray-500 mt-1">All positions must be filled before/when starting. Any unchosen spots are auto-assigned on start.</p>
-  </div>
-)}
-
-{hasStarted && nextDue && (
-  <p className="text-sm text-gray-600 mt-2">
-    Next contribution window target: {nextDue.toUTCString()} • {fmtCountdown(nextDue)}
-  </p>
-)}
+        <div className="mt-4">
+          <h4 className="font-semibold text-sm mb-2 text-black">Choose your payout position</h4>
+          <div className="flex flex-wrap gap-2">
+            {Array.from({length: members.length}).map((_, i) => {
+          const pos = i + 1;
+          const takenBy = members.find(m => m.member_position === pos)?.user_id;
+          const mine = members.find(m => m.user_id === userId)?.member_position === pos;
+          return (
+            <button
+              key={pos}
+              disabled={!!takenBy && !mine}
+              onClick={async () => {
+                setMsg(null);
+                const { error } = await supabase.rpc("ajo_choose_position", { p_group: groupId, p_position: pos });
+                if (error) setMsg(error.message); else { setMsg(`Selected position ${pos}`); await loadAll(); }
+              }}
+              className={`rounded border px-3 py-1.5 text-sm ${mine ? "bg-gray-900 text-white" : ""} ${takenBy && !mine ? "opacity-50" : ""}`}
+              >
+              {pos}{mine ? " (yours)" : (takenBy ? "" : " (free)")}
+            </button>
+          );
+          })}
+          </div>
+          <p className="text-xs text-gray-500 mt-1">All positions must be filled before/when starting. Any unchosen spots are auto-assigned on start.</p>
+        </div>
+        )}
+        
+        {hasStarted && nextDue && (
+        <p className="text-sm text-gray-600 mt-2">
+          Next contribution window target: {nextDue.toUTCString()} • {fmtCountdown(nextDue)
+        </p>
+        )}
 
 
         <div className="mt-4 flex flex-wrap gap-2">
           <button
-  onClick={contribute}
-  disabled={submitting || !iAmMember || !hasStarted || kyc !== "verified"}
-  className="rounded-lg bg-cyan-600 text-white px-4 py-2 disabled:opacity-60"
->
-  {submitting ? "Contributing…" : "Contribute this cycle"}
-</button>
+            onClick={contribute}
+            disabled={submitting || !iAmMember || !hasStarted || kyc !== "verified"}
+            className="rounded-lg bg-cyan-600 text-white px-4 py-2 disabled:opacity-60"
+            >
+            {submitting ? "Contributing…" : "Contribute this cycle"}
+          </button>
 
           {iAmOwner && !hasStarted && (
             <button onClick={startAjo} className="rounded-lg border px-4 py-2 text-gray-600">
@@ -414,22 +413,22 @@ function fmtCountdown(to: Date) {
             )}
 
             {!hasStarted && (iAmOwner || isAdmin) && (
-  <button
-    onClick={async () => {
-      setMsg(null);
-      const fn = iAmOwner ? "ajo_group_soft_delete" : "admin_group_soft_delete";
-      const { error } = await supabase.rpc(fn, { p_group: groupId });
-      if (error) setMsg(error.message);
-      else {
-        setMsg("Group deleted");
-        window.location.href = "/ajo";
-      }
-    }}
-    className="rounded-lg border px-4 py-2 text-gray-600"
-  >
-    Delete group
-  </button>
-)}
+              <button
+                onClick={async () => {
+                  setMsg(null);
+                  const fn = iAmOwner ? "ajo_group_soft_delete" : "admin_group_soft_delete";
+                  const { error } = await supabase.rpc(fn, { p_group: groupId });
+                  if (error) setMsg(error.message);
+                  else {
+                    setMsg("Group deleted");
+                    window.location.href = "/ajo";
+                  }
+                }}
+                className="rounded-lg border px-4 py-2 text-gray-600"
+                >
+                Delete group
+              </button>
+            )}
 
           {isAdmin && hasStarted && (
             <button
