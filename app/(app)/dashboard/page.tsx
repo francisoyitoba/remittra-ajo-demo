@@ -46,7 +46,7 @@ export default function Dashboard() {
 
       <div className="rounded-2xl bg-white p-6 shadow">
         <p className="text-sm text-gray-600">
-          Next we’ll add Ajo: create a group, join, contribute, and rotate payouts.
+          Use the navigation links above to fund or withdraw from your wallet, manage KYC status, and participate in Ajo savings groups.
         </p>
       </div>
     </div>
