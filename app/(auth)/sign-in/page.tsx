@@ -36,7 +36,7 @@ export default function SignInPage() {
   return (
     <div className="min-h-[80vh] grid place-items-center">
       <div className="w-full max-w-md bg-white rounded-2xl shadow p-6">
-        <h1 className="text-2xl font-semibold">
+        <h1 className="text-2xl font-semibold text-black">
           {mode === "signin" ? "Sign in" : "Create an account"}
         </h1>
         <p className="text-sm text-gray-600 mt-1 mb-6">
@@ -45,7 +45,7 @@ export default function SignInPage() {
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <input
-            className="w-full rounded-lg border px-3 py-2"
+            className="w-full rounded-lg border px-3 py-2 text-gray-600"
             type="email"
             placeholder="email@example.com"
             value={email}
@@ -53,7 +53,7 @@ export default function SignInPage() {
             required
           />
           <input
-            className="w-full rounded-lg border px-3 py-2"
+            className="w-full rounded-lg border px-3 py-2 text-gray-600"
             type="password"
             placeholder="••••••••"
             value={pass}
