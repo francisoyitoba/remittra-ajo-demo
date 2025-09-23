@@ -51,7 +51,7 @@ export default function ProfilePage() {
         <p className="text-gray-700">User ID: <code className="text-xs">{userId}</code></p>
         <div className="mt-4 flex items-center gap-2">
           <span className="text-sm text-gray-600">KYC status:</span>
-          <span className="text-sm font-semibold capitalize">{profile.kyc}</span>
+          <span className="text-sm font-semibold capitalize text-black">{profile.kyc}</span>
           {profile.kyc === "unverified" && (
             <button onClick={submitKyc} className="ml-4 rounded-lg bg-cyan-600 text-white px-3 py-1.5">
               Submit KYC
