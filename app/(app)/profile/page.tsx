@@ -46,7 +46,7 @@ export default function ProfilePage() {
   return (
     <div className="space-y-4">
       <div className="p-6 bg-white rounded-2xl shadow">
-        <h1 className="text-2xl font-semibold">Profile</h1>
+        <h1 className="text-2xl font-semibold text-black">Profile</h1>
         <p className="text-gray-700 mt-2">Email: {email}</p>
         <p className="text-gray-700">User ID: <code className="text-xs">{userId}</code></p>
         <div className="mt-4 flex items-center gap-2">
