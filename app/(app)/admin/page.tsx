@@ -143,13 +143,13 @@ export default function AdminPage() {
                         </button>
                         <button
                           onClick={() => setKyc(u.id, "pending")}
-                          className="rounded-lg border px-3 py-1.5 text-gray-600"
+                          className="rounded-lg border px-3 py-1.5"
                         >
                           Keep Pending
                         </button>
                         <button
                           onClick={() => setKyc(u.id, "unverified")}
-                          className="rounded-lg border px-3 py-1.5 text-gray-600"
+                          className="rounded-lg border px-3 py-1.5"
                         >
                           Reject
                         </button>
@@ -169,7 +169,7 @@ export default function AdminPage() {
         <p className="text-sm text-gray-600 mt-1">Paste a user’s ID (they can copy it from their Profile page).</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <input
-            className="w-full sm:w-[420px] rounded-lg border px-3 py-2"
+            className="w-full sm:w-[420px] rounded-lg border px-3 py-2 text-gray-600"
             placeholder="UUID like 1a2b-…"
             value={targetId}
             onChange={(e)=>setTargetId(e.target.value)}
@@ -177,10 +177,10 @@ export default function AdminPage() {
           <button onClick={()=>setKyc(targetId, "verified")} className="rounded-lg bg-cyan-600 text-white px-4 py-2">
             Verify KYC
           </button>
-          <button onClick={()=>setKyc(targetId, "pending")} className="rounded-lg border px-4 py-2">
+          <button onClick={()=>setKyc(targetId, "pending")} className="rounded-lg border px-4 py-2 text-gray-600">
             Set Pending
           </button>
-          <button onClick={()=>setKyc(targetId, "unverified")} className="rounded-lg border px-4 py-2">
+          <button onClick={()=>setKyc(targetId, "unverified")} className="rounded-lg border px-4 py-2 text-gray-600">
             Set Unverified
           </button>
         </div>
