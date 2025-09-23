@@ -33,8 +33,8 @@ export default function Dashboard() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <a className="rounded-lg border px-4 py-2 text-black" href="/wallet">Wallet</a>
-          <a className="rounded-lg border px-4 py-2" href="/ajo">Ajo</a>
-          <a className="rounded-lg border px-4 py-2" href="/profile">Profile</a>
+          <a className="rounded-lg border px-4 py-2 text-black" href="/ajo">Ajo</a>
+          <a className="rounded-lg border px-4 py-2 text-black" href="/profile">Profile</a>
           {isAdmin && (
             <a className="rounded-lg bg-cyan-600 text-white px-4 py-2" href="/admin">Admin</a>
           )}
