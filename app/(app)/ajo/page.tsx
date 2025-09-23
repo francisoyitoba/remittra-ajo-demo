@@ -194,34 +194,34 @@ export default function AjoPage() {
       <div className="p-6 bg-white rounded-2xl shadow">
         <h2 className="text-xl font-semibold mb-3 text-black">My Groups</h2>
         {sortedGroups.length === 0 ? (
-  <p className="text-sm text-gray-600">You’re not in any groups yet.</p>
-) : (
-  <ul className="space-y-2">
-    {sortedGroups.map(g => {
-      const deleted = !!g.deleted_at;
-      return (
-        <li key={g.id} className="flex items-center justify-between border rounded-xl p-3">
-          <div>
-            {deleted ? (
-              <span className="font-medium line-through">{g.title}</span>
-            ) : (
-              <Link href={`/ajo/${g.id}`} className="font-medium underline">{g.title}</Link>
-            )}
-            <div className="text-sm text-gray-600">
-              {g.frequency} • NGN {Number(g.contribution_amount).toLocaleString()} • starts {g.start_date}
+      <p className="text-sm text-gray-600">You’re not in any groups yet.</p>
+    ) : (
+      <ul className="space-y-2">
+        {sortedGroups.map(g => {
+        const deleted = !!g.deleted_at;
+        return (
+          <li key={g.id} className="flex items-center justify-between border rounded-xl p-3 text-gray-600">
+            <div>
+              {deleted ? (
+            <span className="font-medium line-through">{g.title}</span>
+          ) : (
+            <Link href={`/ajo/${g.id}`} className="font-medium underline">{g.title}</Link>
+          )}
+              <div className="text-sm text-gray-600">
+                {g.frequency} • NGN {Number(g.contribution_amount).toLocaleString()} • starts {g.start_date}
+              </div>
+              <div className="text-xs text-gray-500">
+                ID: {g.id} {deleted && <span className="ml-2 text-rose-600">Group deleted by owner/admin</span>}
+              </div>
             </div>
-            <div className="text-xs text-gray-500">
-              ID: {g.id} {deleted && <span className="ml-2 text-rose-600">Group deleted by owner/admin</span>}
-            </div>
-          </div>
-          {!deleted && (
+            {!deleted && (
             <Link href={`/ajo/${g.id}`} className="rounded-lg border px-3 py-1.5">Open</Link>
           )}
-        </li>
-      );
-    })}
-  </ul>
-)}
+          </li>
+        );
+      })}
+      </ul>
+    )}
       </div>
     </div>
   );
